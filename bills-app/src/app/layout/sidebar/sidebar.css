@@ -1,0 +1,39 @@
+.sidebar {
+  width: 240px;
+  min-height: calc(100vh - 60px);
+  background: #020617;
+  color: #94a3b8;
+  padding: 20px;
+  border-right: 1px solid #0f172a;
+}
+
+.logo {
+  color: #22c55e;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar a {
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: #0f172a;
+  color: white;
+}
+
+.social {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 10px;
+}

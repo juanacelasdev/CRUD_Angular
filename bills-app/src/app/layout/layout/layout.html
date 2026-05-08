@@ -1,0 +1,159 @@
+<div class="dashboard-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h2>BillsApp</h2>
+      <span>Gestor de gastos</span>
+    </div>
+
+    <nav class="menu">
+      <a href="#">Dashboard</a>
+      <a href="#" class="active">Gastos</a>
+      <a href="#">Ingresos</a>
+      <a href="#">Configuración</a>
+    </nav>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+      <div>
+        <h1>Lista de Gastos</h1>
+        <p>Administra y revisa tus gastos recientes</p>
+      </div>
+
+      <button class="btn-primary" (click)="abrirFormulario()">
+        + Nuevo Gasto
+      </button>
+
+    </header>
+
+    <!-- FORMULARIO -->
+    <section
+      class="form-container"
+      *ngIf="mostrarFormulario"
+    >
+
+      <h2>Nuevo Gasto</h2>
+
+      <div class="form-grid">
+
+        <input
+          type="text"
+          placeholder="Descripción"
+          [(ngModel)]="nuevoGasto.descripcion"
+        />
+
+        <input
+          type="number"
+          placeholder="Monto"
+          [(ngModel)]="nuevoGasto.monto"
+        />
+
+        <input
+          type="date"
+          [(ngModel)]="nuevoGasto.fecha"
+        />
+
+        <select [(ngModel)]="nuevoGasto.categoria">
+
+          <option value="">
+            Seleccione categoría
+          </option>
+
+          <option value="Vivienda">
+            Vivienda
+          </option>
+
+          <option value="Alimentación">
+            Alimentación
+          </option>
+
+          <option value="Transporte">
+            Transporte
+          </option>
+
+          <option value="Entretenimiento">
+            Entretenimiento
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          class="btn-primary"
+          (click)="agregarGasto()"
+        >
+          Guardar
+        </button>
+
+        <button
+          class="btn-cancel"
+          (click)="cerrarFormulario()"
+        >
+          Cancelar
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- TABLA -->
+    <section class="table-container">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Descripción</th>
+            <th>Monto</th>
+            <th>Fecha</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let gasto of gastos">
+
+  <td>{{ gasto.descripcion }}</td>
+
+  <td>${{ gasto.monto }}</td>
+
+  <td>{{ gasto.fecha }}</td>
+
+  <td>
+    <span class="badge">
+      {{ gasto.categoria }}
+    </span>
+  </td>
+
+  <td>
+
+    <button
+      class="btn-edit"
+      (click)="editarGasto(gasto)"
+    >
+      Editar
+    </button>
+
+    <button
+      class="btn-delete"
+      (click)="eliminarGasto(gasto.id)"
+    >
+      Eliminar
+    </button>
+
+  </td>
+
+</tr>

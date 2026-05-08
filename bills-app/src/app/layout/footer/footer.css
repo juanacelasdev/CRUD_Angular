@@ -1,0 +1,23 @@
+.footer {
+  background: #1f2937;
+  color: #fff;
+  padding: 15px 20px;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer a {
+  color: #9ca3af;
+  margin-left: 15px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer a:hover {
+  color: #fff;
+}

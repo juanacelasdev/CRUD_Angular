@@ -1,0 +1,29 @@
+.header {
+  height: 60px;
+  background: #020617;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  border-bottom: 1px solid #0f172a;
+}
+
+.header nav a {
+  margin: 0 10px;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.header nav a:hover {
+  color: white;
+}
+
+.hire {
+  background: #22c55e;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  color: black;
+  cursor: pointer;
+}
